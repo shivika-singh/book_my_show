@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bms-dark: #0f0f13;
+  --color-bms-card: #1c1c24;
+  --color-bms-navbar: rgba(15, 15, 19, 0.85);
+  --color-bms-text: #ffffff;
+  --color-bms-muted: #a1a1aa;
+  --color-bms-accent: #f84464;
+  --color-bms-accent-hover: #e03050;
+  --color-bms-border: #272732;
+  --color-seat-available: #272732;
+  --color-seat-selected: #f84464;
+  --color-seat-booked: #3f3f4e;
+  
+  --font-sans: 'Inter', sans-serif;
+}
+
+body {
+  background-color: var(--color-bms-dark);
+  color: var(--color-bms-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+@utility glass-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background-color: var(--color-bms-dark);
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-bms-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-bms-muted);
+}
