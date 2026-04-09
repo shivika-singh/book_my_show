@@ -1,6 +1,7 @@
 import Navbar from '../components/Navbar';
 import { MOCK_EVENTS } from '../data/mockData';
 import { MapPin, Calendar } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const Events = () => {
   return (
@@ -13,8 +14,9 @@ const Events = () => {
         </p>
 
         <div className="grid md:grid-cols-2 gap-8">
+
           {MOCK_EVENTS.map((evt) => (
-            <div key={evt._id} className="bg-bms-card rounded-xl overflow-hidden border border-bms-border flex flex-col sm:flex-row group">
+            <Link to={`/event/${evt._id}`} key={evt._id} className="bg-bms-card rounded-xl overflow-hidden border border-bms-border flex flex-col sm:flex-row group cursor-pointer block">
               <div className="sm:w-2/5 aspect-video sm:aspect-auto overflow-hidden">
                 <img 
                     src={evt.imageUrl} 
@@ -40,7 +42,7 @@ const Events = () => {
                     </button>
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

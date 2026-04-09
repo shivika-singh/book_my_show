@@ -5,6 +5,8 @@ import ShowSelection from './pages/ShowSelection';
 import SeatBooking from './pages/SeatBooking';
 import Stream from './pages/Stream';
 import Events from './pages/Events';
+import EventDetails from './pages/EventDetails';
+import StreamDetails from './pages/StreamDetails';
 
 function App() {
   return (
@@ -14,8 +16,11 @@ function App() {
         <Route path="/movie/:id" element={<MovieDetails />} />
         <Route path="/buytickets/:movieId" element={<ShowSelection />} />
         <Route path="/book-seats/:showId" element={<SeatBooking />} />
+
         <Route path="/stream" element={<Stream />} />
+        <Route path="/stream/:id" element={<StreamDetails />} />
         <Route path="/events" element={<Events />} />
+        <Route path="/event/:id" element={<EventDetails />} />
       </Routes>
     </BrowserRouter>
   );

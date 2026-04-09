@@ -1,5 +1,6 @@
 import Navbar from '../components/Navbar';
 import { MOCK_STREAMS } from '../data/mockData';
+import { Link } from 'react-router-dom';
 
 const Stream = () => {
   return (
@@ -12,8 +13,9 @@ const Stream = () => {
         </p>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+
           {MOCK_STREAMS.map((stream) => (
-            <div key={stream._id} className="bg-bms-card rounded-xl overflow-hidden border border-bms-border group">
+            <Link to={`/stream/${stream._id}`} key={stream._id} className="bg-bms-card rounded-xl overflow-hidden border border-bms-border group cursor-pointer block">
               <div className="w-full aspect-[2/3] overflow-hidden relative">
                 <img 
                     src={stream.posterUrl} 
@@ -32,7 +34,7 @@ const Stream = () => {
                     <span className="font-medium bg-[#272732] px-3 py-1 rounded">Rent ₹{stream.price}</span>
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

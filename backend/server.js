@@ -20,8 +20,18 @@ app.get('/', (req, res) => {
   res.send('BookMyShow Clone API is running...');
 });
 
-// We will import and mount model routes here later
+const movieRoutes = require('./routes/movieRoutes');
+const streamRoutes = require('./routes/streamRoutes');
+const eventRoutes = require('./routes/eventRoutes');
+const showRoutes = require('./routes/showRoutes');
+const userRoutes = require('./routes/userRoutes');
 
+// Mount routes
+app.use('/api/movies', movieRoutes);
+app.use('/api/streams', streamRoutes);
+app.use('/api/events', eventRoutes);
+app.use('/api/shows', showRoutes);
+app.use('/api/users', userRoutes);
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
